@@ -140,12 +140,12 @@ function book(k){if(bOpen)return;if(page){setMenu(false);pick(page,k);var w=$('#
 function shut(pop){if(!bOpen)return;bOpen=false;if(!pop&&history.state&&history.state.book)history.back();bk.classList.remove('on');bk.inert=true;bk.setAttribute('aria-hidden','true');lock(false);bt=setTimeout(function(){bk.style.visibility='hidden'},calm?0:760);last&&last.focus&&last.focus({preventScroll:true})}
 $$('[data-book]').forEach(function(b){b.addEventListener('click',function(){book(b.dataset.book)})});$('.bx').onclick=$('.bkc').onclick=function(){shut()};addEventListener('popstate',function(){shut(true)});
 addEventListener('keydown',function(e){if(e.key==='Escape'){if(bOpen)shut();else setMenu(false)}if(e.key==='Tab'&&bOpen){var f=$$('button,input,a',$('.bs')).filter(function(x){return x.offsetParent}),a=f[0],z=f[f.length-1];if(e.shiftKey&&D.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&D.activeElement===z){e.preventDefault();a.focus()}}});
-var td=new Date(),iso=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2),DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
-function sayDate(v){if(!v)return'Please suggest a date';var a=v.split('-'),d=new Date(+a[0],a[1]-1,+a[2]);return DAY[d.getDay()]+', '+d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}
-function sayTime(v){if(!v)return'Any time';var a=v.split(':'),h=+a[0];return(h%12||12)+':'+a[1]+(h<12?' am':' pm')}
-/* the message follows the studio's own order: date, time, name, service, motorcycle */
+var td=new Date(),iso=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2)+'-'+('0'+td.getDate()).slice(-2),DAY=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+function sayDate(v){if(!v)return'Please suggest a date';var a=v.split('-'),d=new Date(+a[0],a[1]-1,+a[2]);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' '+DAY[d.getDay()]}
+function sayTime(v){if(!v)return'Any time';var a=v.split(':'),h=+a[0];return(h%12||12)+'.'+a[1]+(h<12?' AM':' PM')}
+/* the message is Amir's own template and nothing else, so it can be copied in one go; stars are bold in WhatsApp */
 $$('.bkf').forEach(function(form){var v=form.elements,err=$('.err',form);v.date.min=iso;form.addEventListener('submit',function(e){e.preventDefault();var n=v.name.value.trim(),b=v.bike.value.trim();if(!n||!b){err.textContent=NEED;(n?v.bike:v.name).focus();if(!calm)gsap.fromTo(err,{x:-8},{x:0,duration:.5,ease:'elastic.out(1,.4)'});return}err.textContent='';var p=PK[v.package.value];
-  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(['Hi Motosaka, I would like to book a detailing appointment.','','Date: '+sayDate(v.date.value),'Time: '+sayTime(v.time.value),'Name: '+n,'Service: '+(p?p.n+' ('+p.p+')':'Not sure yet, please advise'),'Motorcycle: '+b].join('\n')),'_blank','noopener')})});
+  window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(['*Date (Day):* '+sayDate(v.date.value),'*Time:* '+sayTime(v.time.value),'*Name:* '+n,'*Service(s):* '+(p?p.n:'Not sure yet, please advise'),'*Motor:* '+b].join('\n')),'_blank','noopener')})});
 
 /* pointer */
 if(hov&&!calm){var cu=$('#cur'),cx=0,cy=0,tx=-50,ty=-50;addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;cu.classList.toggle('h',!!e.target.closest('a,button,label'))},{passive:true});gsap.ticker.add(function(){cx+=(tx-cx)*.3;cy+=(ty-cy)*.3;cu.style.transform='translate3d('+(cx+14)+'px,'+(cy+14)+'px,0)'})}
